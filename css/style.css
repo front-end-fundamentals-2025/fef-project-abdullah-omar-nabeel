@@ -26,6 +26,26 @@ header {
   color: #333;
 }
 
+.shopnav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.shopnav ul {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shopnav a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #333;
+}
+
 #footcontainer {
   display: flex;
   justify-content: space-around;
