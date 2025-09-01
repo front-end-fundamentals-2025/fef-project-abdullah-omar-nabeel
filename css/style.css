@@ -120,7 +120,9 @@ nav ul li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 10px;
+  text-decoration: none;
+  color: #000000;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 .productinfo h2 {
@@ -132,9 +134,13 @@ nav ul li {
 
 .productinfo h4 {
   font-size: 14px;
-  color: #555;
   margin: 0;
   text-align: right;
+}
+
+.product a {
+  text-decoration: none;
+  color: inherit;
 }
 
 /* Homepage */
