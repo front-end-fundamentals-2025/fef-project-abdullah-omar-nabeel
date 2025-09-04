@@ -206,10 +206,46 @@ header a:hover {
   border-radius: 20px;
   padding: 11px 40px;
   margin: 20px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.5s ease;
+  opacity: 0;
+  animation: fadetext 1.5s ease-in forwards;
+  animation-delay: 2s;
 }
 
 .hpbutton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  outline: 2px solid;
+  outline-color: #3a506b;
+  color: #3a506b;
+  background: #f2f4f7;
+}
+
+.hptext {
+  opacity: 0;
+  animation: fadetext 1.5s ease-in forwards;
+  animation-delay: 1.5s;
+}
+
+.hpimg {
+  animation: slide 1.8s ease-out forwards;
+}
+
+@keyframes fadetext {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(200%) rotateY(0deg);
+  }
+  50% {
+    transform: translateX(0%) rotateY(0deg);
+  }
+  100% {
+    transform: translateX(0%) rotateY(-360deg);
+  }
 }
