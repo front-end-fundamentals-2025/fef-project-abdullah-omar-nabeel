@@ -301,11 +301,12 @@ header a:hover {
   justify-content: center;
 }
 
-.pimgs img {
-  width: auto;
+#mainimg {
+  width: 375px;
   height: 475px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 10px;
+  display: block;
 }
 
 .details {
@@ -343,15 +344,22 @@ header a:hover {
 }
 
 .thumbnails img {
-  width: auto;
+  width: 75px;
   height: 100px;
   object-fit: cover;
   border-radius: 4px;
   cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
 }
 
 .thumbnails {
   display: flex;
   flex-direction: column;
   gap: 25px;
+}
+
+.thumbnails img:hover,
+.thumbnails img.active {
+  opacity: 1;
 }
