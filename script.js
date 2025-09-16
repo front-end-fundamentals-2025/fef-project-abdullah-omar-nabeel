@@ -10,3 +10,59 @@ thumbnails.forEach((thumbnail) => {
     thumbnail.classList.add("active");
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const addToCartBtn = document.querySelector(".addtocart");
+
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const name = document.querySelector(".info h1").innerText;
+
+      localStorage.setItem(name + "InCart", "true");
+
+      alert(name + " added to cart!");
+    });
+  }
+
+  const cartItems = document.querySelectorAll(".item");
+  const totalPriceEl = document.querySelector(".totalprice");
+  const deliveryFee = 20;
+  const deliveryEl = document.querySelector(".fee");
+
+  if (cartItems.length > 0) {
+    function updateCart() {
+      let deliveryTotal = 0;
+      let subtotal = 0;
+
+      cartItems.forEach((item) => {
+        const name = item.querySelector(".itemname").innerText;
+        const priceText = item
+          .querySelector(".price")
+          .innerText.replace("$", "");
+        const price = parseFloat(priceText);
+
+        if (localStorage.getItem(name + "InCart") === "true") {
+          item.style.display = "flex";
+          subtotal += price;
+          deliveryTotal += deliveryFee;
+        } else {
+          item.style.display = "none";
+        }
+
+        const removeBtn = item.querySelector(".remove");
+        removeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          localStorage.removeItem(name + "InCart");
+          updateCart();
+        });
+      });
+
+      deliveryEl.innerText = "Delivery: $" + deliveryTotal;
+      totalPriceEl.innerText = "$" + (subtotal + deliveryTotal);
+    }
+
+    updateCart();
+  }
+});
