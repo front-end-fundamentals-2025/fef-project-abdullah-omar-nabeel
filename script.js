@@ -66,3 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCart();
   }
 });
+
+// Made the image stuff on product page with the help of my friend Abdulmalek Al-Otaibi and this youtube video: https://youtu.be/9HcxHDS2w1s?si=Vjp7K9K4zH6t5bxT
+// Shopping cart functionality was made with help from my friend Abdulmalek Al-Otaibi
